@@ -25,7 +25,7 @@
                         },
                conn :: h2_stream_set:stream_set() | undefined,
                conn_pid :: pid() | undefined,
-               idle_interval :: timer:time()}).
+               idle_interval :: timer:time() | undefined}).
 
 start_link(Name, Channel, Endpoint, Encoding, StatsHandler) ->
     gen_statem:start_link(?MODULE, [Name, Channel, Endpoint, Encoding, StatsHandler], []).
