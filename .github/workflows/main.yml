@@ -21,9 +21,9 @@ jobs:
       OTP_VERSION: ${{ matrix.otp_version }}
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
 
-    - uses: erlef/setup-beam@v1
+    - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
       with:
         otp-version: ${{ matrix.otp_version }}
         rebar3-version: ${{ matrix.rebar3_version }}
@@ -36,7 +36,7 @@ jobs:
       run: rebar3 dialyzer
     - name: Covertool
       run: rebar3 covertool generate
-    - uses: codecov/codecov-action@v2
+    - uses: codecov/codecov-action@f32b3a3741e1053eb607407145bc9619351dc93b # v2.1.0
       if: ${{ always() }}
       with:
         file: _build/test/covertool/grpcbox.covertool.xml
